@@ -48,3 +48,12 @@ h1 { margin-bottom: 5px; }
   color: white;
   cursor: pointer;
 }
+
+.cell.x { color: #2563eb; }
+.cell.o { color: #dc2626; }
+.cell.win { background: #bbf7d0; border-color: #16a34a; }
+
+@media (max-width: 400px) {
+  #board { grid-template-columns: repeat(3, 80px); }
+  .cell { width: 80px; height: 80px; font-size: 2rem; }
+}
