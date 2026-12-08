@@ -38,6 +38,12 @@ function handleCellClick(e) {
     winningCombo.forEach(i => cells[i].classList.add('win'));
     return;
   }
+  
+  if (!board.includes('')) {
+    gameActive = false;
+    statusEl.textContent = `It's a draw!`;
+    return;
+  }
 
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   statusEl.textContent = `Player ${currentPlayer}'s turn`;
