@@ -10,6 +10,11 @@
     <main>
         <h1>Welcome to XO</h1>
         <p id="status">Player X's turn</p>
+        <div id="scoreboard">
+             <span>X: <b id="scoreX">0</b></span>
+             <span>Draws: <b id="scoreDraw">0</b></span>
+             <span>O: <b id="scoreO">0</b></span>
+        </div>
         <div id="board">
             <button class="cell" data-index="0"></button>
             <button class="cell" data-index="1"></button>   
@@ -22,6 +27,7 @@
             <button class="cell" data-index="8"></button>
         </div>
         <button id="reset">Reset Game</button>
+        <button id="resetScores">Reset Scores</button>
 
     </main>
     <script src="script.js"></script>
