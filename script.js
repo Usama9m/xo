@@ -31,6 +31,13 @@ function handleCellClick(e) {
   board[index] = currentPlayer;
   e.target.textContent = currentPlayer;
   e.target.classList.add(currentPlayer.toLowerCase());
+    const winningCombo = checkWinner();
+  if (winningCombo) {
+    gameActive = false;
+    statusEl.textContent = `Player ${currentPlayer} wins!`;
+    winningCombo.forEach(i => cells[i].classList.add('win'));
+    return;
+  }
 
   currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
   statusEl.textContent = `Player ${currentPlayer}'s turn`;
