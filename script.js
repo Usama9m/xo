@@ -35,6 +35,8 @@ function handleCellClick(e) {
   if (winningCombo) {
     gameActive = false;
     statusEl.textContent = `Player ${currentPlayer} wins!`;
+    scores[currentPlayer]++;
+    updateScoreboard();
     winningCombo.forEach(i => cells[i].classList.add('win'));
     return;
   }
@@ -42,6 +44,8 @@ function handleCellClick(e) {
   if (!board.includes('')) {
     gameActive = false;
     statusEl.textContent = `It's a draw!`;
+    scores.draw++;
+    updateScoreboard();
     return;
   }
 
@@ -63,3 +67,22 @@ function restartGame() {
 }
 
 restartBtn.addEventListener('click', restartGame)
+
+
+let scores = { X: 0, O: 0, draw: 0 };
+const scoreXEl = document.getElementById('scoreX');
+const scoreOEl = document.getElementById('scoreO');
+const scoreDrawEl = document.getElementById('scoreDraw');
+const resetScoresBtn = document.getElementById('resetScores');
+
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawEl.textContent = scores.draw;
+}
+
+resetScoresBtn.addEventListener('click', () => {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScoreboard();
+  restartGame();
+});
