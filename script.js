@@ -1,7 +1,7 @@
 /// add javascript code here
 const cells = document.querySelectorAll('.cell');
 const statusEl = document.getElementById('status');
-const restartBtn = document.getElementById('restart');
+const restartBtn = document.getElementById('reset');
 
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
@@ -21,3 +21,16 @@ function handleCellClick(e) {
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+
+function restartGame() {
+  board = ['', '', '', '', '', '', '', '', ''];
+  currentPlayer = 'X';
+  gameActive = true;
+  statusEl.textContent = `Player ${currentPlayer}'s turn`;
+  cells.forEach(cell => {
+    cell.textContent = '';
+    cell.classList.remove('x', 'o', 'win');
+  });
+}
+
+restartBtn.addEventListener('click', restartGame)
